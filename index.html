@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brew Haven Café</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Navbar -->
+<header>
+    <div class="logo">Brew Haven ☕</div>
+    <button onclick="toggleDarkMode()" class="dark-btn"> </button>
+    <nav>
+        <ul id="menu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu-section">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#booking">Reserve</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h1>Fresh Coffee. Cozy Place.</h1>
+        <p>Your perfect spot to relax & enjoy premium coffee.</p>
+        <a href="#booking" class="btn">Reserve a Table</a>
+    </div>
+</section>
+<!-- Menu Section -->
+<section id="menu-section" class="menu">
+    <h2>Our Special Menu</h2>
+
+    <!-- Filter Buttons -->
+    <div class="filter-buttons">
+        <button onclick="filterMenu('all')">All</button>
+        <button onclick="filterMenu('coffee')">Coffee</button>
+        <button onclick="filterMenu('beverages')">Beverages</button>
+        <button onclick="filterMenu('desserts')">Desserts</button>
+        <button onclick="filterMenu('snacks')">Snacks</button>
+    </div>
+
+    <div class="menu-grid">
+
+        <!-- Coffee -->
+        <div class="card coffee">
+            <img src="image/espresso.jpg">
+            <h3>Espresso</h3>
+            <p>Strong Coffee Shot</p>
+            <span>₹120</span>
+            <button onclick="addToCart('Espresso',120)">Add to Cart</button>
+        </div>
+
+        <div class="card coffee">
+            <img src="image/cafe latte.jpg">
+            <h3>Café Latte</h3>
+            <p>Smooth & Creamy</p>
+            <span>₹200</span>
+            <button onclick="addToCart('Latte',200)">Add to Cart</button>
+        </div>
+
+        <div class="card coffee">
+            <img src="image/mocha.jpg">
+            <h3>Mocha</h3>
+            <p>Chocolate Coffee</p>
+            <span>₹220</span>
+            <button onclick="addToCart('Mocha',220)">Add to Cart</button>
+        </div>
+
+        <!-- Beverages -->
+        <div class="card beverages">
+            <img src="image/chocolate milkshake.jpg">
+            <h3>Chocolate Milkshake</h3>
+            <p>Thick & Cold</p>
+            <span>₹220</span>
+            <button onclick="addToCart('Milkshake',220)">Add to Cart</button>
+        </div>
+
+        <div class="card beverages">
+            <img src="image/fresh lemonade.jpg">
+            <h3>Fresh Lemonade</h3>
+            <p>Refreshing Drink</p>
+            <span>₹150</span>
+            <button onclick="addToCart('Lemonade',150)">Add to Cart</button>
+        </div>
+
+        <!-- Desserts -->
+        <div class="card desserts">
+            <img src="image/brownie.jpg">
+            <h3>Chocolate Brownie</h3>
+            <p>Freshly Baked</p>
+            <span>₹150</span>
+            <button onclick="addToCart('Brownie',150)">Add to Cart</button>
+        </div>
+
+        <div class="card desserts">
+            <img src="image/cheese cake.jpg">
+            <h3>Cheesecake</h3>
+            <p>Soft & Creamy</p>
+            <span>₹250</span>
+            <button onclick="addToCart('Cheesecake',250)">Add to Cart</button>
+        </div>
+
+        <!-- Snacks -->
+        <div class="card snacks">
+            <img src="image/cheese burger.jpg">
+            <h3>Cheese Burger</h3>
+            <p>Loaded with Cheese</p>
+            <span>₹220</span>
+            <button onclick="addToCart('Burger',220)">Add to Cart</button>
+        </div>
+
+        <div class="card snacks">
+            <img src="image/pasta.jpg">
+            <h3>White Sauce Pasta</h3>
+            <p>Creamy Italian</p>
+            <span>₹250</span>
+            <button onclick="addToCart('Pasta',250)">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+<!-- Cart Section -->
+<section class="cart-section">
+    <h2>Your Cart 🛒</h2>
+    <div id="cartItems"></div>
+    <h3>Total: ₹<span id="totalPrice">0</span></h3>
+
+    <button onclick="checkout()">Proceed to Checkout </button>
+</section>
+
+<!-- About Section -->
+<section id="about" class="about"
+    <h2>About Us</h2>
+    <p>
+        Brew Haven Café is a local cozy café serving freshly brewed coffee and delicious snacks.
+        We create a warm environment where friends meet and memories are made.
+    </p>
+</section>
+
+<!-- Booking Section -->
+<section id="booking" class="booking">
+    <h2>Reserve a Table</h2>
+    <form onsubmit="return showMessage()">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <input type="date" required>
+        <input type="time" required>
+        <button type="submit">Book Now</button>
+    </form>
+</section>
+
+
+<!-- Contact Section -->
+<section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <p>📍 M2road,aurangabad, Maharashtra</p>
+    <p>📞 +91 8459175359 </p>
+    <p>📧 brewhaven@gmail.com</p>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 Brew Haven Café | Designed by Kalyani</p>
+</footer>
+<a href="https://wa.me/+91 8459175359" 
+   class="whatsapp" 
+   target="_blank">
+   💬 Order on WhatsApp
+</a>
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(name, price) {
+    cart.push({ name, price: price });
+    total += price;
+
+    updateCart();
+}
+
+function updateCart() {
+    let cartItems = document.getElementById("cartItems");
+    cartItems.innerHTML = "";
+
+    cart.forEach((item, index) => {
+        let div = document.createElement("div");
+        div.innerHTML = `
+            ${item.name} - ₹${item.price}
+            <button onclick="removeItem(${index})">Remove</button>
+        `;
+        cartItems.appendChild(div);
+    });
+
+    document.getElementById("totalPrice").innerText = total;
+}
+
+function removeItem(index) {
+    total -= cart[index].price;
+    cart.splice(index, 1);
+    updateCart();
+}
+</script>
+<!-- Admin Panel -->
+<section id="admin">
+    <h2>Admin Panel</h2>
+
+    <input type="password" id="adminPassword" placeholder="Enter Password">
+    <button onclick="adminLogin()">Login</button>
+
+    <!-- Dashboard -->
+    <div id="dashboard" style="display:none; margin-top:20px;">
+        <h2>Admin Dashboard</h2>
+
+        <h3>Add Menu Item</h3>
+        <input type="text" id="itemName" placeholder="Item Name">
+        <input type="number" id="itemPrice" placeholder="Price">
+        <button onclick="addMenuItem()">Add Item</button>
+
+        <h3>Menu List</h3>
+        <div id="menuList"></div>
+    </div>
+</section>
+<script src="script.js"></script>
+</body>
+</html>
